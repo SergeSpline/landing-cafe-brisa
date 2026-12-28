@@ -1,0 +1,75 @@
+{
+  "objetivo": "Atraer trabajadores remotos y amantes del café de especialidad en Lechería para generar reservas de mesas o pedidos directos vía WhatsApp.",
+  "publico": "Trabajadores remotos que buscan buen WiFi y enchufes, y entusiastas del café filtrado y repostería casera.",
+  "datos_contacto": {
+    "whatsapp": "584141234567",
+    "telefono": "PENDIENTE",
+    "email": "PENDIENTE",
+    "redes_sociales": {
+      "instagram": "PENDIENTE"
+    },
+    "direccion": "Lechería (dirección exacta PENDIENTE)"
+  },
+  "secciones": [
+    {
+      "id": "hero",
+      "titular": "Café de especialidad y espacio ideal para trabajar en Lechería",
+      "texto": "Disfruta de café filtrado, espresso y repostería casera con WiFi de alta velocidad y enchufes en cada mesa.",
+      "boton": {
+        "texto_boton": "Reservar mesa por WhatsApp",
+        "accion_tipo": "whatsapp",
+        "destino_url": "https://wa.me",
+        "mensaje_whatsapp": "Hola Café Brisa, me gustaría reservar una mesa."
+      },
+      "imagen_archivo": "hero.jpg",
+      "imagen_descripcion": "Wide eye-level editorial photograph of a sunlit modern specialty coffee shop interior in a coastal city, a sleek open laptop on a warm light oak wooden table next to a deep forest green ceramic mug of pour-over coffee and a fresh croissant, warm cream walls, terracotta planters, large bright windows with natural morning light, clean minimalist Nordic decor, no loose cables, no text, no logos, photorealistic, high resolution",
+      "disposicion_computador": "Dos columnas: texto y botón a la izquierda, fotografía amplia a la derecha.",
+      "disposicion_movil": "Una columna: imagen arriba, titular, texto y botón ancho completo abajo."
+    },
+    {
+      "id": "propuesta",
+      "titular": "Tu oficina fuera de casa",
+      "texto": "Diseñado para tu comodidad: conexión WiFi de alta velocidad y mesas equipadas con enchufes para que trabajes sin interrupciones.",
+      "boton": {
+        "texto_boton": "Ver nuestra carta",
+        "accion_tipo": "scroll",
+        "destino_url": "#menu",
+        "mensaje_whatsapp": null
+      },
+      "imagen_archivo": "espacio-trabajo.jpg",
+      "imagen_descripcion": "Wide eye-level editorial photograph of a cozy specialty coffee shop workspace with spacious wooden tables, warm cream walls, deep forest green accents, soft natural daylight through large windows, minimalist aesthetic, no loose cables, no text, photorealistic",
+      "disposicion_computador": "Imagen a la izquierda (50%), texto destacado a la derecha (50%).",
+      "disposicion_movil": "Bloque vertical apilado: título, imagen y descripción debajo."
+    },
+    {
+      "id": "menu",
+      "titular": "Café, desayunos y algo dulce",
+      "texto": "Preparamos café filtrado al momento, espresso, desayunos frescos y tortas caseras todos los días.",
+      "boton": {
+        "texto_boton": "Pedir menú por WhatsApp",
+        "accion_tipo": "whatsapp",
+        "destino_url": "https://wa.me",
+        "mensaje_whatsapp": "Hola Café Brisa, quisiera ver el menú del día."
+      },
+      "imagen_archivo": "menu-destacado.jpg",
+      "imagen_descripcion": "Top-down flat lay editorial photograph of specialty espresso in a deep forest green ceramic cup, a slice of homemade cake on a ceramic plate, and a terracotta linen napkin on a clean warm wooden table, soft natural morning light, no loose cables, no text, photorealistic",
+      "disposicion_computador": "Tres tarjetas horizontales (Café, Desayunos, Tortas) con imagen central superior.",
+      "disposicion_movil": "Tarjetas apiladas verticalmente con espacio generoso entre ellas."
+    },
+    {
+      "id": "horarios-ubicacion",
+      "titular": "Visítanos en Lechería",
+      "texto": "Abiertos de lunes a sábado de 7:30 am a 7:00 pm. Dirección exacta: PENDIENTE.",
+      "boton": {
+        "texto_boton": "Cómo llegar (PENDIENTE)",
+        "accion_tipo": "enlace",
+        "destino_url": "PENDIENTE",
+        "mensaje_whatsapp": null
+      },
+      "imagen_archivo": "fachada.jpg",
+      "imagen_descripcion": "Eye-level architectural photograph of a minimalist modern specialty coffee shop exterior entrance in a sunny coastal town, warm wooden accents, deep forest green signage panel without text, terracotta potted plants, large glass windows during golden hour, photorealistic",
+      "disposicion_computador": "Bloque dividido: horarios y dirección a la izquierda, botón e imagen a la derecha.",
+      "disposicion_movil": "Una columna centrada con horarios destacados y botón de acción."
+    }
+  ]
+}

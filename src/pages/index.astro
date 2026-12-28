@@ -1,0 +1,444 @@
+---
+const landing = {
+  contacto: {
+    whatsapp: "584141234567",
+    telefono: "PENDIENTE",
+    email: "PENDIENTE",
+    instagram: "PENDIENTE",
+    direccion: "Lechería (dirección exacta PENDIENTE)",
+  },
+  secciones: [
+    {
+      id: "hero",
+      titular: "Café de especialidad y espacio ideal para trabajar en Lechería",
+      texto: "Disfruta de café filtrado, espresso y repostería casera con WiFi de alta velocidad y enchufes en cada mesa.",
+      boton: {
+        texto: "Reservar mesa por WhatsApp",
+        accion: "whatsapp",
+        mensaje: "Hola Café Brisa, me gustaría reservar una mesa.",
+      },
+      imagen: "hero.webp",
+      imagenAlt: "Interior iluminado de cafetería de especialidad: laptop sobre mesa de roble, taza de café de filtro y croissant, paredes verdes oscuro, luz natural.",
+    },
+    {
+      id: "propuesta",
+      titular: "Tu oficina fuera de casa",
+      texto: "Diseñado para tu comodidad: conexión WiFi de alta velocidad y mesas equipadas con enchufes para que trabajes sin interrupciones.",
+      boton: {
+        texto: "Ver nuestra carta",
+        accion: "scroll",
+        destino: "#menu",
+      },
+      imagen: "espacio-trabajo.webp",
+      imagenAlt: "Espacio de trabajo de cafetería con mesas de madera, paredes crema y luz natural por ventanas grandes.",
+    },
+    {
+      id: "menu",
+      titular: "Café, desayunos y algo dulce",
+      texto: "Preparamos café filtrado al momento, espresso, desayunos frescos y tortas caseras todos los días.",
+      boton: {
+        texto: "Pedir menú por WhatsApp",
+        accion: "whatsapp",
+        mensaje: "Hola Café Brisa, quisiera ver el menú del día.",
+      },
+      imagen: "menu-destacado.webp",
+      imagenAlt: "Espresso en taza verde oscuro, rebanada de torta casera y servilleta de lino terracota sobre mesa de madera.",
+      categorias: ["Café", "Desayunos", "Tortas"],
+    },
+    {
+      id: "horarios-ubicacion",
+      titular: "Visítanos en Lechería",
+      texto: "Abiertos de lunes a sábado de 7:30 am a 7:00 pm. Dirección exacta: PENDIENTE.",
+      boton: {
+        texto: "Cómo llegar (PENDIENTE)",
+        accion: "enlace",
+        destino: "PENDIENTE",
+      },
+      imagen: "fachada.webp",
+      imagenAlt: "Fachada de entrada de cafetería moderna en pueblo costero soleado, letrero verde oscuro, plantas de terracota y ventanas de vidrio en hora dorada.",
+    },
+  ],
+};
+
+function waUrl(numero, mensaje) {
+  if (!numero || numero === "PENDIENTE") return "https://wa.me/PENDIENTE";
+  return `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+}
+
+const badgeClass = "inline-block px-2 py-0.5 rounded-md bg-primario text-neutro-positivo font-accent text-xs font-bold tracking-wider uppercase leading-none";
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={landing.secciones[0].titular} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Café Brisa · Especialidad y espacio para trabajar en Lechería</title>
+  </head>
+  <body class="bg-neutro-positivo text-neutro-negativo font-body antialiased selection:bg-acento selection:text-neutro-positivo">
+    <a
+      href="#menu"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-acento focus:text-neutro-negativo focus:rounded focus:font-accent focus:text-sm focus:font-bold"
+      >Saltar al menú</a
+    >
+
+    <nav
+      class="fixed top-0 left-0 right-0 z-40 bg-neutro-positivo/90 backdrop-blur border-b border-apoyo"
+      aria-label="Navegación principal"
+    >
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-primario flex items-center justify-center text-[10px] font-accent font-bold text-neutro-positivo tracking-tighter">
+              CB
+            </div>
+            <span class="font-display font-bold text-xl tracking-tight text-neutro-negativo">Café Brisa</span>
+          </div>
+
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-neutro-negativo">
+<a href="#hero" class="hover:text-primario transition-colors">Inicio</a>
+<a href="#propuesta" class="hover:text-primario transition-colors">Espacio</a>
+<a href="#menu" class="hover:text-primario transition-colors">Carta</a>
+<a href="#horarios-ubicacion" class="hover:text-primario transition-colors">Visítanos</a>
+          </div>
+
+          <div class="hidden md:flex items-center">
+            <a
+              href={waUrl(landing.contacto.whatsapp, landing.secciones[0].boton.mensaje)}
+              class="px-4 py-2 bg-primario text-neutro-positivo font-semibold rounded-lg hover:bg-acento hover:text-neutro-negativo transition-colors font-body text-sm"
+              target="_blank"
+              rel="noopener"
+              >Reservar por WhatsApp</a
+            >
+          </div>
+
+          <button
+            id="menu-btn"
+            class="md:hidden p-2 text-neutro-negativo hover:bg-apoyo rounded-lg"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-apoyo bg-neutro-positivo">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-1">
+          <a
+            href="#hero"
+            class="block px-4 py-3 text-sm font-medium text-neutro-negativo hover:bg-apoyo hover:text-primario transition-colors"
+          >Inicio</a>
+          <a
+            href="#propuesta"
+            class="block px-4 py-3 text-sm font-medium text-neutro-negativo hover:bg-apoyo hover:text-primario transition-colors"
+          >Espacio</a>
+          <a
+            href="#menu"
+            class="block px-4 py-3 text-sm font-medium text-neutro-negativo hover:bg-apoyo hover:text-primario transition-colors"
+          >Carta</a>
+          <a
+            href="#horarios-ubicacion"
+            class="block px-4 py-3 text-sm font-medium text-neutro-negativo hover:bg-apoyo hover:text-primario transition-colors"
+          >Visítanos</a>
+          <a
+            href={waUrl(landing.contacto.whatsapp, landing.secciones[0].boton.mensaje)}
+            class="block px-4 py-3 text-sm font-semibold text-neutro-positivo bg-primario rounded-lg text-center hover:bg-acento hover:text-neutro-negativo transition-colors"
+            target="_blank"
+            rel="noopener"
+          >Reservar por WhatsApp</a>
+        </div>
+      </div>
+    </nav>
+
+    <header id="hero" class="relative w-full min-h-[85vh] flex items-center justify-center md:justify-start overflow-hidden">
+      <img
+        src="/img/hero.webp"
+        alt={landing.secciones[0].imagenAlt}
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        loading="eager"
+        decoding="async"
+        width="1600"
+        height="900"
+      />
+      <div class="absolute inset-0 block md:hidden" style="background: linear-gradient(180deg, rgba(24, 37, 32, 0.88) 0%, rgba(24, 37, 32, 0.65) 45%, rgba(24, 37, 32, 0.15) 100%);" />
+      <div class="absolute inset-0 hidden md:block" style="background: linear-gradient(90deg, rgba(24, 37, 32, 0.88) 0%, rgba(24, 37, 32, 0.65) 45%, rgba(24, 37, 32, 0.15) 100%);" />
+      <div class="relative z-10 max-w-6xl px-6 md:px-12 w-full flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-0">
+        <div class="max-w-xl text-center md:text-left">
+          <h1
+            id="hero-titular"
+            class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-5"
+          >
+            {landing.secciones[0].titular}
+          </h1>
+          <p class="text-lg md:text-xl text-apoyo leading-relaxed font-body mb-8 md:mb-0">
+            {landing.secciones[0].texto}
+          </p>
+          <a
+            href={waUrl(landing.contacto.whatsapp, landing.secciones[0].boton.mensaje)}
+            style="background-color: #C86D51; color: #FFFFFF;"
+            class="inline-flex w-full md:w-auto items-center justify-center md:justify-start gap-2 px-8 py-4 font-semibold text-lg rounded-xl shadow-lg shadow-primario/25 hover:opacity-90 transition-all focus:outline-none focus:ring-4 focus:ring-acento focus:ring-offset-4 focus:ring-offset-apoyo"
+            target="_blank"
+            rel="noopener"
+          >
+            {landing.secciones[0].boton.texto}
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section id="propuesta" class="py-20 md:py-32 bg-neutro-positivo" aria-labelledby="propuesta-titular">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div class="order-2 md:order-1">
+            <div class="relative h-[500px] md:h-[600px] rounded-2xl overflow-hidden shadow-xl border border-apoyo">
+              <img
+                src="/img/espacio-trabajo.webp"
+                alt={landing.secciones[1].imagenAlt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="800"
+              />
+              <div class="absolute inset-0 bg-primario/20" />
+            </div>
+          </div>
+          <div class="order-1 md:order-2 space-y-6">
+            <h2
+              id="propuesta-titular"
+              class="font-display text-3xl md:text-4xl font-bold text-neutro-negativo leading-tight"
+            >
+              {landing.secciones[1].titular}
+            </h2>
+            <p class="text-lg text-neutro-negativo/85 leading-relaxed">
+              {landing.secciones[1].texto}
+            </p>
+            <a
+              href={landing.secciones[1].boton.destino}
+              class="inline-flex w-full md:w-auto items-center justify-center gap-2 px-8 py-4 border-2 border-primario text-primario font-semibold text-lg rounded-xl hover:bg-primario hover:text-neutro-positivo transition-colors focus:outline-none focus:ring-4 focus:ring-primario focus:ring-offset-2 focus:ring-offset-neutro-positivo"
+            >
+              {landing.secciones[1].boton.texto}
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="py-20 md:py-32 bg-apoyo" aria-labelledby="menu-titular">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16 md:mb-24">
+          <h2 id="menu-titular" class="font-display text-3xl md:text-4xl font-bold text-neutro-negativo leading-tight">
+            {landing.secciones[2].titular}
+          </h2>
+          <p class="mt-4 text-lg text-neutro-negativo/85 leading-relaxed max-w-2xl mx-auto">
+            {landing.secciones[2].texto}
+          </p>
+        </div>
+
+        <div class="relative mx-auto max-w-[1200px]">
+          <img
+            src="/img/menu-destacado.webp"
+            alt={landing.secciones[2].imagenAlt}
+            class="w-full max-w-[640px] rounded-2xl shadow-xl mx-auto md:mx-0 block object-cover border-8 border-apoyo"
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="800"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 md:mt-24">
+          {[
+            { categoria: "Café", subtitulo: "Preparado al momento y espresso" },
+            { categoria: "Desayunos", subtitulo: "Opciones frescas cada mañana" },
+            { categoria: "Tortas", subtitulo: "Repostería casera del día" },
+          ].map(({ categoria, subtitulo }) => (
+            <article class="flex flex-col items-center justify-between p-8 md:p-12 rounded-2xl bg-neutro-positivo border border-apoyo shadow-sm hover:shadow-md transition-shadow group">
+              <span class="font-accent font-bold text-xs uppercase tracking-widest text-primario mb-2 block">
+                {categoria}
+              </span>
+              <p class="text-sm text-neutro-negativo/70 font-body text-center leading-relaxed">
+                {subtitulo}
+              </p>
+              <div class="w-10 h-0.5 bg-primario mt-4 group-hover:w-16 transition-all" />
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-16 md:mt-24 text-center">
+          <a
+            href={waUrl(landing.contacto.whatsapp, landing.secciones[2].boton.mensaje)}
+            class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-primario text-neutro-positivo font-semibold text-lg rounded-xl shadow-lg shadow-primario/25 hover:bg-acento hover:text-neutro-negativo transition-all focus:outline-none focus:ring-4 focus:ring-acento focus:ring-offset-4 focus:ring-offset-apoyo"
+            target="_blank"
+            rel="noopener"
+          >
+            {landing.secciones[2].boton.texto}
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="horarios-ubicacion" class="py-20 md:py-32 bg-neutro-positivo" aria-labelledby="horarios-titular">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div class="space-y-8">
+            <h2 id="horarios-titular" class="font-display text-3xl md:text-4xl font-bold text-neutro-negativo leading-tight">
+              {landing.secciones[3].titular}
+            </h2>
+            <p class="text-lg text-neutro-negativo/85 leading-relaxed">
+              Abiertos de lunes a sábado de 7:30 am a 7:00 pm. Dirección exacta:
+              <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+            </p>
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 flex-shrink-0 text-acento mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span class="text-neutro-negativo/80">Lechería</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 flex-shrink-0 text-acento mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span class="text-neutro-negativo/80">
+                  WhatsApp{" "}
+                  <a
+                    href={waUrl(landing.contacto.whatsapp, "Hola Café Brisa")}
+                    class="text-acento font-semibold hover:underline"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {landing.contacto.whatsapp}
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6">
+            <a
+              href={landing.secciones[3].boton.destino === "PENDIENTE" ? "#" : landing.secciones[3].boton.destino}
+              class="inline-flex w-full items-center justify-center gap-2 px-8 py-4 border-2 border-acento text-acento font-semibold text-lg rounded-xl hover:bg-acento hover:text-neutro-negativo transition-colors focus:outline-none focus:ring-4 focus:ring-acento focus:ring-offset-2 focus:ring-offset-neutro-positivo"
+              aria-disabled={landing.secciones[3].boton.destino === "PENDIENTE"}
+            >
+              Cómo llegar <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+            </a>
+            <div class="relative h-[420px] rounded-2xl overflow-hidden shadow-xl border border-apoyo">
+              <img
+                src="/img/fachada.webp"
+                alt={landing.secciones[3].imagenAlt}
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                width="1200"
+                height="800"
+              />
+              <div class="absolute inset-0 bg-primario/30" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-apoyo bg-neutro-negativo text-neutro-positivo py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-16">
+          <div class="col-span-1 md:col-span-2">
+            <div class="flex items-center gap-2 mb-6">
+              <div class="w-7 h-7 rounded-full bg-primario flex items-center justify-center text-[9px] font-accent font-bold text-neutro-positivo tracking-tighter">CB</div>
+              <span class="font-display font-bold text-xl text-neutro-positivo tracking-tight">Café Brisa</span>
+            </div>
+            <p class="text-sm text-apoyo/70 leading-relaxed max-w-xs">
+              Café de especialidad preparado al momento, repostería casera y un
+              espacio con WiFi y enchufes para trabajar en Lechería.
+            </p>
+          </div>
+          <div>
+            <h3 class="font-accent font-bold text-[11px] uppercase tracking-widest text-acento mb-6">Contacto</h3>
+            <ul class="space-y-3 text-sm text-apoyo/80">
+              <li class="flex items-center gap-3">
+                <a
+                  href={waUrl(landing.contacto.whatsapp, "Hola Café Brisa")}
+                  class="flex items-center gap-2 text-acento hover:text-neutro-positivo transition-colors font-medium"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                  WhatsApp
+                </a>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-acento/60 font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 011 1.453l.862 1.293a2 2 0 012 1.453l.862 1.293a2 2 0 01-2 1.45l-2.853-4.279a1 1 0 01-1-1.453l-1.287-1.93a1 1 0 01-1-1.453H5a2 2 0 01-2-2zm7.743 2.45l.862 1.293A2 2 0 0113 13.453V15a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1h1.217c.535 0 1.013.32 1.242.64l1.287 1.93a1 1 0 010 1.453l-.862 1.293a1 1 0 01-1.451 1H4a2 2 0 01-2 2v12a2 2 0 002 2h12a2 2 0 002-2v-1a1 1 0 011-1h3.28a1 1 0 011 1.453l.862 1.293c.229.343.343.604.343.954v1.707c0 .35-.114.611-.343.954l-.862 1.293c-.229.343-.507.557-.853.672-.187.06-.384.095-.586.095H4a2 2 0 01-2-2V7a2 2 0 012-2h10.743" /></svg>
+                  Teléfono
+                </span>
+                <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-acento/60 font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                  Correo
+                </span>
+                <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-acento/60 font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 6c0-1.105-0.864-2-2-2H4c-1.105 0-2 0.895-2 2v6c0 1.105 0.895 2 2 2h16c1.105 0 2-0.895 2-2V6zM15 3h6v12h-6V3zM8 13h6v5H8V13z" /></svg>
+                  Instagram
+                </span>
+                <a href="#" class="text-acento hover:text-neutro-positivo transition-colors"><span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span></a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-accent font-bold text-[11px] uppercase tracking-widest text-acento mb-6">Visítanos</h3>
+            <ul class="space-y-3 text-sm text-apoyo/80">
+              <li class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-acento/60 font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  Dirección
+                </span>
+                Lechería <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="flex items-center gap-2 text-acento/60 font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Horario
+                </span>
+                Lunes a sábado · 7:30 am – 7:00 pm
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-16 border-t border-apoyo/50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p class="text-xs text-apoyo/50 font-accent">Café Brisa · Lechería. Diseño cálido, enfocado y artesanal.</p>
+          <p class="text-xs text-apoyo/50 font-accent">
+            Teléfono y correo: <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span> · Dirección exacta: <span class={badgeClass} aria-label="PENDIENTE">PENDIENTE</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        menu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('#mobile-menu a').forEach((a) => {
+        a.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    </script>
+  </body>
+</html>
